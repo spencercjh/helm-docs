@@ -4,7 +4,7 @@ Release: [`v1.15.1`](https://github.com/norwoodj/helm-docs/releases/tag/v1.15.1)
 
 ### Upgrade notes
 
-- Regenerating chart documentation can remove extra trailing blank lines at EOF ([#368](https://github.com/norwoodj/helm-docs/pull/368)) and change Markdown code-span delimiters for default values that contain backticks ([#386](https://github.com/norwoodj/helm-docs/pull/386)).
+- Regenerating chart documentation can remove extra trailing blank lines at EOF ([#368](https://github.com/norwoodj/helm-docs/pull/368)) and change Markdown code-span delimiters for generated default values that contain backticks ([#386](https://github.com/norwoodj/helm-docs/pull/386)).
 - At release time, the `norwoodj/homebrew-tap` formula remained on `v1.14.2` (tracked in [#357](https://github.com/norwoodj/helm-docs/issues/357) and [#372](https://github.com/norwoodj/helm-docs/issues/372)).
 
 ### Features
@@ -17,11 +17,11 @@ Release: [`v1.15.1`](https://github.com/norwoodj/helm-docs/releases/tag/v1.15.1)
 ### Fixes
 
 - End non-empty generated documents with a single trailing newline while preserving empty output and CRLF line endings (fixes [#135](https://github.com/norwoodj/helm-docs/issues/135); [#368](https://github.com/norwoodj/helm-docs/pull/368), @Faizan00parvez).
-- Wrap default values that contain backticks in a code-span delimiter one backtick longer than the longest backtick run in the value so inner backticks do not close the span early ([#386](https://github.com/norwoodj/helm-docs/pull/386), @Chandra-Prakash-TS).
+- Wrap generated default values that contain backticks in a Markdown code-span delimiter one backtick longer than the longest backtick run in the value so inner backticks do not close the span early ([#386](https://github.com/norwoodj/helm-docs/pull/386), @Chandra-Prakash-TS).
 
 ### Release and maintenance
 
-- Use the built-in `GITHUB_TOKEN` for GitHub Releases, add `workflow_dispatch` to publish an existing tag, and warn instead of failing if Homebrew tap updates fail ([#387](https://github.com/norwoodj/helm-docs/pull/387), @spencercjh).
+- Use the built-in `GITHUB_TOKEN` for GitHub Releases, add `workflow_dispatch` to publish an existing tag, and skip the Homebrew formula update with a warning when tap write access is unavailable ([#387](https://github.com/norwoodj/helm-docs/pull/387), @spencercjh).
 - Switch GoReleaser to GitHub-native release notes with `.github/release.yml` categories ([#388](https://github.com/norwoodj/helm-docs/pull/388), @spencercjh).
 
 ## 1.15.0 (2026-12-01)
